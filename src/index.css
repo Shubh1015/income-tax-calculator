@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-[#F8FAFC] text-[#111827] antialiased selection:bg-blue-100 selection:text-blue-900;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  * {
+    @apply transition-colors duration-200;
+  }
+  input[type="text"],
+  input[type="number"] {
+    @apply transition-all duration-200;
+  }
+  input[type="text"]:focus,
+  input[type="number"]:focus {
+    @apply ring-2 ring-[#2563EB]/20 border-[#2563EB] outline-none;
+  }
+}
+
+@layer components {
+  .saas-card {
+    @apply bg-white border border-[#E5E7EB] rounded-2xl p-6 md:p-8 shadow-card transition-all duration-200 hover:shadow-card-hover;
+  }
+  .saas-card-subtle {
+    @apply bg-white border border-[#E5E7EB] rounded-2xl p-5 md:p-6 shadow-sm transition-all duration-200;
+  }
+  .card-enter {
+    animation: cardEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    animation: reveal 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
